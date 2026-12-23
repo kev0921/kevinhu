@@ -1,5 +1,7 @@
 html {
   scroll-behavior: smooth;
+  /* Keeps anchor targets clear of the sticky navbar. */
+  scroll-padding-top: 96px;
 }
 
 html,
