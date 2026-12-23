@@ -2,7 +2,7 @@ import React from "react";
 import { Box, Container, VStack } from "@chakra-ui/react";
 import { companies, educations } from "../constant";
 import ExperienceItem from "../components/ExperienceItem";
-import FadeIn from "../components/FadeIn";
+import SlideIn from "../components/SlideIn";
 import PageHeader from "../components/PageHeader";
 
 function ExperiencePage() {
@@ -11,9 +11,9 @@ function ExperiencePage() {
       <PageHeader title="Experience" subtitle="My professional journey" />
       <VStack spacing={4} align="stretch">
         {companies.map((company, index) => (
-          <FadeIn key={company.title} index={index}>
+          <SlideIn key={company.title} index={index}>
             <ExperienceItem item={company} />
-          </FadeIn>
+          </SlideIn>
         ))}
       </VStack>
 

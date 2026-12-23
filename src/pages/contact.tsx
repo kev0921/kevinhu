@@ -14,7 +14,7 @@ import {
 import emailjs from "emailjs-com";
 import { BiSend } from "react-icons/bi";
 import ErrorMessage from "../components/ErrorMessage";
-import FadeIn from "../components/FadeIn";
+import SlideIn from "../components/SlideIn";
 import GlassCard from "../components/GlassCard";
 import PageHeader from "../components/PageHeader";
 import { siteConfig } from "../constant";
@@ -94,7 +94,7 @@ const ContactPage: React.FC<IContactPage> = ({
         title="Get in Touch"
         subtitle="Have a question or want to work together? Drop me a message!"
       />
-      <FadeIn index={1}>
+      <SlideIn index={1}>
         <GlassCard p={{ base: 5, md: 8 }}>
           <form ref={form} onSubmit={sendEmail}>
             <VStack spacing={5} align="stretch">
@@ -160,7 +160,7 @@ const ContactPage: React.FC<IContactPage> = ({
             </Link>
           </Text>
         </GlassCard>
-      </FadeIn>
+      </SlideIn>
     </Container>
   );
 };

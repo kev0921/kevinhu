@@ -49,7 +49,7 @@ npm run lint      # Run ESLint
 │   │   ├── MainLayout.tsx    # NavBar + main + Footer wrapper
 │   │   ├── Meta.tsx          # <head> SEO meta tags
 │   │   ├── GlassCard.tsx     # Base card surface; `interactive` adds hover/focus styles
-│   │   ├── FadeIn.tsx        # CSS entrance animation, staggered with `index`
+│   │   ├── SlideIn.tsx       # CSS entrance animation, staggered with `index`
 │   │   ├── PageHeader.tsx    # Page title + subtitle
 │   │   ├── SkillTags.tsx     # Wrapping list of skill/tech pills
 │   │   ├── Logo.tsx          # Company/school logo on a white tile
@@ -118,7 +118,8 @@ This is the single source of truth for all portfolio content. To update personal
 - Images: use `next/image`. The files in `public/` are large originals.
 - Do not set `overflow: hidden` on `MainLayout`; it breaks the sticky navbar.
 - Motion components from `src/utils/motion.tsx` wrap Chakra primitives to support Framer Motion props without passing them to the DOM.
-- Animation variants are defined in `src/utils/animations/page-transitions.tsx`. Pages use the CSS-based `FadeIn` for entry animations, which respects `prefers-reduced-motion`.
+- Animation variants are defined in `src/utils/animations/page-transitions.tsx`. Pages use the CSS-based `SlideIn` for entry animations, which respects `prefers-reduced-motion`. Entry animations must not start at `opacity: 0`: browsers delay animations when returning to a page, which left it blank.
+- Do not put animated or `filter: blur()` elements behind content, or `backdrop-filter` on repeated cards. Together they froze the site on phones. Only the navbar uses `backdrop-filter`.
 
 ### API Routes
 
@@ -210,7 +211,7 @@ Add an object to `sideProjects` in `src/constant/index.tsx` following the `Proje
 1. Create `src/pages/new-page.tsx`
 2. Add an entry to `menuLinks` in `src/constant/index.tsx`
 3. Wrap the page content in `<Container maxW="container.lg" my={{ base: 8, md: 12 }} px={{ base: 4, md: 6 }}>` to stay consistent with other pages
-4. Start with `<PageHeader title subtitle />` and wrap content in `FadeIn` for entry animations
+4. Start with `<PageHeader title subtitle />` and wrap content in `SlideIn` for entry animations
 
 ## Notes for AI Assistants
 

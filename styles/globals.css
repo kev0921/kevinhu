@@ -52,104 +52,43 @@ a {
 }
 
 /* ═══════════════════════════════════════════
-   ANIMATED BACKGROUND BLOBS
+   BACKGROUND GLOW
    ═══════════════════════════════════════════ */
 
-@keyframes float-blob-1 {
-  0%, 100% {
-    transform: translate(0, 0) scale(1);
-  }
-  25% {
-    transform: translate(80px, -60px) scale(1.1);
-  }
-  50% {
-    transform: translate(-40px, 80px) scale(0.95);
-  }
-  75% {
-    transform: translate(60px, 40px) scale(1.05);
-  }
-}
-
-@keyframes float-blob-2 {
-  0%, 100% {
-    transform: translate(0, 0) scale(1);
-  }
-  25% {
-    transform: translate(-70px, 50px) scale(1.08);
-  }
-  50% {
-    transform: translate(60px, -70px) scale(0.92);
-  }
-  75% {
-    transform: translate(-30px, -40px) scale(1.02);
-  }
-}
-
-@keyframes float-blob-3 {
-  0%, 100% {
-    transform: translate(0, 0) scale(1);
-  }
-  33% {
-    transform: translate(50px, 70px) scale(1.12);
-  }
-  66% {
-    transform: translate(-80px, -30px) scale(0.9);
-  }
-}
-
-.bg-blob {
+/* Plain gradients on purpose. Blurred, animated elements here forced every
+   card above them to be redrawn each frame, which froze the page on phones. */
+.bg-glow {
+  --glow-1: 126, 90, 255;
+  --glow-2: 20, 190, 210;
+  --glow-3: 205, 105, 235;
+  --glow-strength: 0.2;
   position: fixed;
-  border-radius: 50%;
-  filter: blur(120px);
-  opacity: 0.35;
-  pointer-events: none;
+  inset: 0;
   z-index: 0;
-  will-change: transform;
+  pointer-events: none;
+  background-image:
+    radial-gradient(
+      circle 420px at calc(-5% + 250px) calc(-10% + 250px),
+      rgba(var(--glow-1), var(--glow-strength)),
+      rgba(var(--glow-1), calc(var(--glow-strength) * 0.4)) 50%,
+      rgba(var(--glow-1), 0)
+    ),
+    radial-gradient(
+      circle 400px at calc(108% - 225px) calc(40% + 225px),
+      rgba(var(--glow-2), calc(var(--glow-strength) * 0.8)),
+      rgba(var(--glow-2), calc(var(--glow-strength) * 0.32)) 50%,
+      rgba(var(--glow-2), 0)
+    ),
+    radial-gradient(
+      circle 380px at calc(30% + 200px) calc(105% - 200px),
+      rgba(var(--glow-3), calc(var(--glow-strength) * 0.7)),
+      rgba(var(--glow-3), calc(var(--glow-strength) * 0.28)) 50%,
+      rgba(var(--glow-3), 0)
+    );
 }
 
-.bg-blob-1 {
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(120, 80, 255, 0.6), rgba(80, 140, 255, 0.3));
-  top: -10%;
-  left: -5%;
-  animation: float-blob-1 20s ease-in-out infinite;
-}
-
-.bg-blob-2 {
-  width: 450px;
-  height: 450px;
-  background: radial-gradient(circle, rgba(0, 200, 200, 0.5), rgba(80, 180, 255, 0.25));
-  top: 40%;
-  right: -8%;
-  animation: float-blob-2 25s ease-in-out infinite;
-}
-
-.bg-blob-3 {
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, rgba(200, 100, 255, 0.45), rgba(255, 120, 180, 0.2));
-  bottom: -5%;
-  left: 30%;
-  animation: float-blob-3 22s ease-in-out infinite;
-}
-
-/* Light mode blob overrides */
-[data-theme="light"] .bg-blob,
-.chakra-ui-light .bg-blob {
-  opacity: 0.2;
-}
-
-.chakra-ui-light .bg-blob-1 {
-  background: radial-gradient(circle, rgba(100, 120, 255, 0.4), rgba(140, 180, 255, 0.2));
-}
-
-.chakra-ui-light .bg-blob-2 {
-  background: radial-gradient(circle, rgba(0, 180, 200, 0.35), rgba(100, 200, 255, 0.15));
-}
-
-.chakra-ui-light .bg-blob-3 {
-  background: radial-gradient(circle, rgba(180, 100, 255, 0.3), rgba(255, 140, 200, 0.15));
+.chakra-ui-light .bg-glow {
+  --glow-strength: 0.1;
 }
 
 /* ═══════════════════════════════════════════
@@ -159,7 +98,7 @@ a {
 .waving-hand {
   animation-name: wave-animation;
   animation-duration: 2.5s;
-  animation-iteration-count: infinite;
+  animation-iteration-count: 3;
   transform-origin: 70% 70%;
   display: inline-block;
 }
@@ -346,15 +285,17 @@ a {
    ENTRANCE ANIMATIONS
    ═══════════════════════════════════════════ */
 
-@keyframes fade-in {
+/* Moves content but never hides it. If this started at `opacity: 0`, the page
+   would look blank whenever the browser delays animations, for example when
+   returning to the tab. */
+@keyframes slide-in {
   from {
-    opacity: 0;
     transform: translateY(16px);
   }
 }
 
-.fade-in {
-  animation: fade-in 0.45s ease-out backwards;
+.slide-in {
+  animation: slide-in 0.45s ease-out backwards;
 }
 
 .menu-in {

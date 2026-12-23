@@ -29,10 +29,7 @@ const MainLayout: React.FC<IMainLayout> = ({ children }) => {
         Skip to content
       </Link>
 
-      {/* ── Animated Mesh Gradient Background ── */}
-      <div className="bg-blob bg-blob-1" aria-hidden="true" />
-      <div className="bg-blob bg-blob-2" aria-hidden="true" />
-      <div className="bg-blob bg-blob-3" aria-hidden="true" />
+      <div className="bg-glow" aria-hidden="true" />
 
       {/* ── Content Layer ── */}
       <Flex

@@ -25,7 +25,7 @@ const semanticTokens = {
     },
     "card.bg": {
       default: "rgba(255, 255, 255, 0.65)",
-      _dark: "rgba(255, 255, 255, 0.04)",
+      _dark: "rgba(125, 115, 255, 0.07)",
     },
     "card.inner": {
       default: "rgba(255, 255, 255, 0.7)",

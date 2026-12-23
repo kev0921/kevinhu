@@ -4,7 +4,7 @@ import NextLink from "next/link";
 import { FiMail } from "react-icons/fi";
 import { resume, siteConfig } from "../../constant";
 import SocialButton from "../SocialButton";
-import FadeIn from "../FadeIn";
+import SlideIn from "../SlideIn";
 import ProfileImage from "../ProfileImage";
 import SpotifySection from "./SpotifySection";
 import { SpotifySong } from "../../types/spotify";
@@ -16,7 +16,7 @@ interface IProfileSection {
 const ProfileSection: React.FC<IProfileSection> = ({ song }) => {
   return (
     <>
-      <FadeIn
+      <SlideIn
         display="flex"
         alignItems="center"
         justifyContent="space-between"
@@ -69,11 +69,11 @@ const ProfileSection: React.FC<IProfileSection> = ({ song }) => {
           display={{ base: "none", md: "block" }}
           boxShadow="0 0 40px rgba(120, 80, 255, 0.2)"
         />
-      </FadeIn>
+      </SlideIn>
 
-      <FadeIn index={1} mt={{ base: 6, md: 8 }}>
+      <SlideIn index={1} mt={{ base: 6, md: 8 }}>
         <SpotifySection song={song} />
-      </FadeIn>
+      </SlideIn>
     </>
   );
 };
