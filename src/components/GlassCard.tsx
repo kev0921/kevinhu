@@ -17,8 +17,6 @@ const GlassCard = forwardRef<IGlassCard, "div">(
       borderColor="card.border"
       borderRadius="24px"
       sx={{
-        backdropFilter: "blur(20px) saturate(180%)",
-        WebkitBackdropFilter: "blur(20px) saturate(180%)",
         // The link inside covers the card, so keyboard focus is shown here.
         ...(interactive && {
           "&:has(a:focus-visible)": {

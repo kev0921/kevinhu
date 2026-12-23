@@ -19,7 +19,7 @@ import { FiArrowRight, FiMail } from "react-icons/fi";
 import { IconType } from "react-icons";
 import ProfileSection from "../components/section/ProfileSection";
 import TechStackSection from "../components/section/TechStackSection";
-import FadeIn from "../components/FadeIn";
+import SlideIn from "../components/SlideIn";
 import GlassCard from "../components/GlassCard";
 import Logo from "../components/Logo";
 import { companies, educations } from "../constant";
@@ -101,13 +101,13 @@ export default function Home() {
       <ProfileSection song={data} />
 
       <SimpleGrid mt={4} columns={{ base: 1, lg: 2 }} spacing={4}>
-        <FadeIn index={2}>
+        <SlideIn index={2}>
           <GlassCard h="100%" p={{ base: 4, sm: 6 }}>
             <TechStackSection />
           </GlassCard>
-        </FadeIn>
+        </SlideIn>
 
-        <FadeIn index={3}>
+        <SlideIn index={3}>
           <GlassCard h="100%" p={{ base: 4, sm: 6 }}>
             <CardHeading icon={BsFillBriefcaseFill}>Experience</CardHeading>
             <VStack align="stretch" spacing={3} mt={4} mb={3}>
@@ -130,9 +130,9 @@ export default function Home() {
               View all experience
             </Button>
           </GlassCard>
-        </FadeIn>
+        </SlideIn>
 
-        <FadeIn index={4}>
+        <SlideIn index={4}>
           <GlassCard h="100%" p={{ base: 4, sm: 6 }}>
             <CardHeading icon={FaGraduationCap}>Education</CardHeading>
             <VStack align="stretch" spacing={3} mt={4}>
@@ -141,9 +141,9 @@ export default function Home() {
               ))}
             </VStack>
           </GlassCard>
-        </FadeIn>
+        </SlideIn>
 
-        <FadeIn index={5}>
+        <SlideIn index={5}>
           <GlassCard h="100%" p={{ base: 4, sm: 6 }}>
             <CardHeading>Let&apos;s Connect</CardHeading>
             <Text mt={3} mb={4} fontSize="sm" color="text.secondary" lineHeight="1.6">
@@ -161,7 +161,7 @@ export default function Home() {
               Get in Touch
             </Button>
           </GlassCard>
-        </FadeIn>
+        </SlideIn>
       </SimpleGrid>
     </Container>
   );

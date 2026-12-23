@@ -3,7 +3,7 @@ import { Button, Container, Link, SimpleGrid, Text } from "@chakra-ui/react";
 import { FiArrowUpRight } from "react-icons/fi";
 import { githubUrl } from "../constant";
 import getGithubRepos from "../constant/getGithubRepos";
-import FadeIn from "../components/FadeIn";
+import SlideIn from "../components/SlideIn";
 import GithubCard from "../components/GithubCard";
 import GlassCard from "../components/GlassCard";
 import PageHeader from "../components/PageHeader";
@@ -21,9 +21,9 @@ const GithubPage: React.FC<IGithubPage> = ({ repos }) => {
       {repos?.length ? (
         <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4}>
           {repos.map((repo, index) => (
-            <FadeIn key={repo.name} index={index}>
+            <SlideIn key={repo.name} index={index}>
               <GithubCard gitRepo={repo} />
-            </FadeIn>
+            </SlideIn>
           ))}
         </SimpleGrid>
       ) : (
