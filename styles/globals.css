@@ -1,7 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-
 html {
   scroll-behavior: smooth;
+  /* Keeps anchor targets clear of the sticky navbar. */
+  scroll-padding-top: 96px;
 }
 
 html,
@@ -30,6 +30,11 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.3);
+}
+
+.chakra-ui-light ::-webkit-scrollbar-thumb,
+html[data-theme="light"]::-webkit-scrollbar-thumb {
+  background: rgba(24, 24, 60, 0.3);
 }
 
 /* ─── Selection ─── */
@@ -145,39 +150,6 @@ a {
 
 .chakra-ui-light .bg-blob-3 {
   background: radial-gradient(circle, rgba(180, 100, 255, 0.3), rgba(255, 140, 200, 0.15));
-}
-
-/* ═══════════════════════════════════════════
-   GLASS MATERIAL SYSTEM
-   ═══════════════════════════════════════════ */
-
-.glass-panel {
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 24px;
-  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.glass-panel:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.2);
-  box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-.chakra-ui-light .glass-panel {
-  background: rgba(255, 255, 255, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.06);
-}
-
-.chakra-ui-light .glass-panel:hover {
-  background: rgba(255, 255, 255, 0.72);
-  border-color: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
 }
 
 /* ═══════════════════════════════════════════
@@ -309,48 +281,6 @@ a {
 }
 
 /* ═══════════════════════════════════════════
-   BENTO GRID HELPERS
-   ═══════════════════════════════════════════ */
-
-.bento-item {
-  border-radius: 24px;
-  overflow: hidden;
-  position: relative;
-}
-
-.bento-item::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 24px;
-  padding: 1px;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.18),
-    rgba(255, 255, 255, 0.05),
-    rgba(255, 255, 255, 0.12)
-  );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-.chakra-ui-light .bento-item::before {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.9),
-    rgba(255, 255, 255, 0.4),
-    rgba(255, 255, 255, 0.7)
-  );
-}
-
-/* ═══════════════════════════════════════════
    TAG / PILL FILTERS
    ═══════════════════════════════════════════ */
 
@@ -395,4 +325,62 @@ a {
   background: linear-gradient(135deg, rgba(100, 70, 255, 0.2), rgba(80, 130, 255, 0.15));
   color: #4a3aff;
   border-color: rgba(100, 80, 255, 0.25);
+}
+
+/* ═══════════════════════════════════════════
+   GRADIENT TEXT
+   ═══════════════════════════════════════════ */
+
+.gradient-text {
+  background: linear-gradient(to right, #8f73ff, #5b9cff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.chakra-ui-light .gradient-text {
+  background-image: linear-gradient(to right, #6b4ced, #2f6fe4);
+}
+
+/* ═══════════════════════════════════════════
+   ENTRANCE ANIMATIONS
+   ═══════════════════════════════════════════ */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.fade-in {
+  animation: fade-in 0.45s ease-out backwards;
+}
+
+.menu-in {
+  animation: menu-in 0.18s ease-out;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+/* ═══════════════════════════════════════════
+   REDUCED MOTION
+   ═══════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
 }

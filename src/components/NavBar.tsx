@@ -1,172 +1,188 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import React from "react";
 import {
-  Flex,
-  IconButton,
-  HStack,
   Box,
-  Stack,
+  Flex,
+  HStack,
+  IconButton,
   Link as ChakraLink,
-  useColorModeValue,
-  Avatar,
+  Stack,
+  Text,
+  useDisclosure,
+  useOutsideClick,
 } from "@chakra-ui/react";
 import NextLink from "next/link";
 import { useRouter } from "next/router";
-import { useDisclosure } from "@chakra-ui/hooks";
 import { HamburgerIcon, CloseIcon } from "@chakra-ui/icons";
-import { menuLinks } from "../constant";
+import { menuLinks, siteConfig } from "../constant";
 import { ColorModeSwitcher } from "./ColorModeSwitcher";
+import ProfileImage from "./ProfileImage";
 
-const NavBar = () => {
-  const { isOpen, onOpen, onClose } = useDisclosure();
+interface INavLinks {
+  isMobile?: boolean;
+  onNavigate?: () => void;
+}
 
-  let router = useRouter();
-  let { asPath } = router;
-
-  const navItem = (
-    <>
-      {menuLinks.map((link) => (
-        <NextLink href={link.route} key={link.name} passHref>
-          <ChakraLink
-            href={link.route}
-            px={3}
-            py={1.5}
-            rounded={"full"}
-            fontSize="sm"
-            letterSpacing="0.01em"
-            _hover={{
-              textDecoration: "none",
-              bg: useColorModeValue(
-                "rgba(255,255,255,0.6)",
-                "rgba(255,255,255,0.1)"
-              ),
-              color: useColorModeValue("#4a3aff", "#a78bfa"),
-              transform: "scale(1.05)",
-            }}
-            bg={
-              link.route === asPath
-                ? useColorModeValue(
-                    "rgba(255,255,255,0.7)",
-                    "rgba(255,255,255,0.12)"
-                  )
-                : "transparent"
-            }
-            color={
-              link.route === asPath
-                ? useColorModeValue("#4a3aff", "#a78bfa")
-                : useColorModeValue("gray.600", "whiteAlpha.800")
-            }
-            fontWeight={link.route === asPath ? "600" : "500"}
-            transition="all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)"
-            onClick={isOpen ? onClose : undefined}
-          >
-            {link.name}
-          </ChakraLink>
-        </NextLink>
-      ))}
-    </>
-  );
+const NavLinks: React.FC<INavLinks> = ({ isMobile = false, onNavigate }) => {
+  const { pathname } = useRouter();
 
   return (
     <>
-      <Box
-        position="sticky"
-        top={3}
-        zIndex={10}
-        mx="auto"
-        maxW="container.lg"
-        px={4}
-        pt={2}
-      >
-        <Box
-          bg={useColorModeValue(
-            "rgba(255, 255, 255, 0.55)",
-            "rgba(255, 255, 255, 0.06)"
-          )}
-          sx={{
-            backdropFilter: "blur(24px) saturate(180%)",
-            WebkitBackdropFilter: "blur(24px) saturate(180%)",
-          }}
-          px={5}
-          py={1}
-          borderRadius="full"
-          border="1px solid"
-          borderColor={useColorModeValue(
-            "rgba(255,255,255,0.7)",
-            "rgba(255,255,255,0.12)"
-          )}
-          boxShadow={useColorModeValue(
-            "0 4px 30px rgba(0, 0, 0, 0.06)",
-            "0 4px 30px rgba(0, 0, 0, 0.3)"
-          )}
-        >
-          <Flex
-            h={14}
-            alignItems={"center"}
-            justifyContent={"space-between"}
+      {menuLinks.map((link) => {
+        const isActive = link.route === pathname;
+        return (
+          <ChakraLink
+            key={link.name}
+            as={NextLink}
+            href={link.route}
+            onClick={onNavigate}
+            aria-current={isActive ? "page" : undefined}
+            display="flex"
+            alignItems="center"
+            px={isMobile ? 4 : 3}
+            minH={isMobile ? "48px" : "36px"}
+            rounded={isMobile ? "16px" : "full"}
+            fontSize={isMobile ? "md" : "sm"}
+            fontWeight={isActive ? "600" : "500"}
+            color={isActive ? "accent.text" : "text.secondary"}
+            bg={isActive ? "accent.subtle" : "transparent"}
+            transition="background 0.2s ease, color 0.2s ease"
+            _hover={{
+              textDecoration: "none",
+              color: "accent.text",
+              bg: isActive ? "accent.subtle" : "nav.hover",
+            }}
           >
+            {link.name}
+          </ChakraLink>
+        );
+      })}
+    </>
+  );
+};
+
+const glassSurface = {
+  bg: "nav.bg",
+  border: "1px solid",
+  borderColor: "card.border",
+  boxShadow: "nav",
+  sx: {
+    backdropFilter: "blur(24px) saturate(180%)",
+    WebkitBackdropFilter: "blur(24px) saturate(180%)",
+  },
+};
+
+const NavBar = () => {
+  const { isOpen, onToggle, onClose } = useDisclosure();
+  const navRef = React.useRef<HTMLDivElement>(null);
+  const toggleRef = React.useRef<HTMLButtonElement>(null);
+
+  useOutsideClick({ ref: navRef, handler: onClose, enabled: isOpen });
+
+  React.useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      onClose();
+      toggleRef.current?.focus();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, onClose]);
+
+  return (
+    <Box
+      as="header"
+      position="sticky"
+      top={3}
+      zIndex={10}
+      mt={3}
+      mx="auto"
+      w="100%"
+      maxW="container.lg"
+      px={4}
+    >
+      <Box ref={navRef} position="relative">
+        <Flex
+          {...glassSurface}
+          h={16}
+          pl={4}
+          pr={3}
+          alignItems="center"
+          justifyContent="space-between"
+          borderRadius="full"
+        >
+          <HStack spacing={{ base: 0, md: 6 }}>
+            <ChakraLink
+              as={NextLink}
+              href="/"
+              onClick={onClose}
+              aria-label={`${siteConfig.author.name}, home`}
+              display="flex"
+              alignItems="center"
+              gap={3}
+              minH="44px"
+              rounded="full"
+              _hover={{ textDecoration: "none" }}
+            >
+              <ProfileImage size={36} />
+              <Text as="span" fontWeight="700" display={{ md: "none" }}>
+                {siteConfig.author.name}
+              </Text>
+            </ChakraLink>
+            <HStack
+              as="nav"
+              aria-label="Main"
+              spacing={1}
+              display={{ base: "none", md: "flex" }}
+            >
+              <NavLinks />
+            </HStack>
+          </HStack>
+
+          <HStack spacing={1}>
+            <ColorModeSwitcher />
             <IconButton
-              size={"sm"}
-              icon={isOpen ? <CloseIcon boxSize={3} /> : <HamburgerIcon />}
-              aria-label={"Open Menu"}
-              display={["inherit", "inherit", "none"]}
-              onClick={isOpen ? onClose : onOpen}
+              ref={toggleRef}
+              display={{ base: "inline-flex", md: "none" }}
+              boxSize="44px"
               variant="ghost"
               rounded="full"
-              _hover={{
-                bg: useColorModeValue(
-                  "rgba(255,255,255,0.5)",
-                  "rgba(255,255,255,0.1)"
-                ),
-              }}
+              icon={
+                isOpen ? <CloseIcon boxSize={3} /> : <HamburgerIcon boxSize={5} />
+              }
+              aria-label={isOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isOpen}
+              aria-controls="mobile-menu"
+              onClick={onToggle}
+              _hover={{ bg: "nav.hover" }}
             />
-            <HStack spacing={8} alignItems={"center"}>
-              <Avatar
-                as={ChakraLink}
-                size="sm"
-                href="/"
-                src="/profile_picture.png"
-                border="2px solid"
-                borderColor={useColorModeValue(
-                  "rgba(120, 80, 255, 0.3)",
-                  "rgba(120, 80, 255, 0.4)"
-                )}
-                _hover={{
-                  borderColor: useColorModeValue(
-                    "rgba(120, 80, 255, 0.6)",
-                    "rgba(120, 80, 255, 0.7)"
-                  ),
-                  transform: "scale(1.08)",
-                }}
-                transition="all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)"
-              />
-              <HStack
-                as="nav"
-                spacing="1"
-                display={{ base: "none", md: "flex" }}
-              >
-                {navItem}
-              </HStack>
-            </HStack>
-            <Flex alignItems={"center"}>
-              <ColorModeSwitcher justifySelf="flex-end" />
-            </Flex>
-          </Flex>
+          </HStack>
+        </Flex>
 
-          {isOpen && (
-            <Box
-              pb={4}
-              pt={2}
-              display={["inherit", "inherit", "none"]}
-            >
-              <Stack as={"nav"} spacing={2}>
-                {navItem}
-              </Stack>
-            </Box>
-          )}
+        {/* The menu is its own panel below the bar, so the bar keeps its pill
+            shape and opening the menu does not push the page down. */}
+        <Box
+          {...glassSurface}
+          id="mobile-menu"
+          as="nav"
+          aria-label="Mobile"
+          className="menu-in"
+          display={{ base: isOpen ? "block" : "none", md: "none" }}
+          position="absolute"
+          top="calc(100% + 8px)"
+          left={0}
+          right={0}
+          p={2}
+          borderRadius="24px"
+          maxH="calc(100vh - 100px)"
+          overflowY="auto"
+        >
+          <Stack spacing={1}>
+            <NavLinks isMobile onNavigate={onClose} />
+          </Stack>
         </Box>
       </Box>
-    </>
+    </Box>
   );
 };
 

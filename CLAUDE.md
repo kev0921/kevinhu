@@ -32,6 +32,7 @@ npm run lint      # Run ESLint
 │   │   ├── project.tsx      # /project — Side Projects
 │   │   ├── github.tsx       # /github — Top GitHub repos (getStaticProps)
 │   │   ├── contact.tsx      # /contact — EmailJS contact form (getStaticProps)
+│   │   ├── 404.tsx          # Not-found page
 │   │   └── api/
 │   │       ├── spotify.js   # /api/spotify — Proxies Spotify "Now Playing" API
 │   │       └── hello.ts     # Default Next.js stub
@@ -47,7 +48,14 @@ npm run lint      # Run ESLint
 │   │   ├── Footer.tsx        # Site footer
 │   │   ├── MainLayout.tsx    # NavBar + main + Footer wrapper
 │   │   ├── Meta.tsx          # <head> SEO meta tags
-│   │   ├── CompanyCard.tsx   # Reusable card for experience/education entries
+│   │   ├── GlassCard.tsx     # Base card surface; `interactive` adds hover/focus styles
+│   │   ├── FadeIn.tsx        # CSS entrance animation, staggered with `index`
+│   │   ├── PageHeader.tsx    # Page title + subtitle
+│   │   ├── SkillTags.tsx     # Wrapping list of skill/tech pills
+│   │   ├── Logo.tsx          # Company/school logo on a white tile
+│   │   ├── ProfileImage.tsx  # Round profile picture
+│   │   ├── ExperienceItem.tsx # Card for an experience/education entry
+│   │   ├── CompanyCard.tsx   # Legacy, unused
 │   │   ├── GithubCard.tsx    # Reusable card for GitHub repos
 │   │   ├── SideProjectCard.tsx # Reusable card for side projects
 │   │   ├── StackCard.tsx     # Tech stack icon + link card
@@ -102,9 +110,15 @@ This is the single source of truth for all portfolio content. To update personal
 
 - Components are **functional React components** with TypeScript interfaces prefixed `I` (e.g., `IProfileSection`, `IMainLayout`).
 - Chakra UI is used for all layout and styling. Avoid introducing Tailwind or plain CSS unless for global/animation purposes.
-- Dark mode defaults to `dark` (set in `src/layout/theme.ts`). Use `useColorModeValue(lightVal, darkVal)` for theme-aware values.
+- Dark mode defaults to `dark` (set in `src/layout/theme.ts`). Colours that differ between modes are **semantic tokens** in that file (`text.secondary`, `card.bg`, `accent.text`, ...). Use a token, or add one, instead of `useColorModeValue`: tokens are CSS variables, so server-rendered HTML is correct in both modes.
+- Pages are server-rendered. Avoid values that differ between server and client during render (`Math.random()`, `window`), which cause hydration errors.
+- Use `variant="gradient"` (primary) and `variant="glass"` (secondary) for buttons.
+- Internal links: `<Link as={NextLink} href="...">` or `<Button as={NextLink} href="...">`. Never nest a Chakra `Link` inside a `NextLink`; it renders an `<a>` inside an `<a>`.
+- Clickable cards: `<LinkBox as={GlassCard} interactive>` with a `LinkOverlay` on the title, not `onClick`, so they work with a keyboard.
+- Images: use `next/image`. The files in `public/` are large originals.
+- Do not set `overflow: hidden` on `MainLayout`; it breaks the sticky navbar.
 - Motion components from `src/utils/motion.tsx` wrap Chakra primitives to support Framer Motion props without passing them to the DOM.
-- Animation variants are defined in `src/utils/animations/page-transitions.tsx`. Use `PageSlideFade` and `StaggerChildren` for page-level entry animations.
+- Animation variants are defined in `src/utils/animations/page-transitions.tsx`. Pages use the CSS-based `FadeIn` for entry animations, which respects `prefers-reduced-motion`.
 
 ### API Routes
 
@@ -142,7 +156,7 @@ EMAILJS_USER_ID=
 EMAILJS_TEMPLATE_ID=
 ```
 
-The site degrades gracefully without Spotify credentials (shows "Not Listening"). The contact form will fail silently without EmailJS credentials.
+The site degrades gracefully without Spotify credentials (shows "Not Listening"). Without EmailJS credentials the contact form shows an error with an email address to use instead.
 
 ## Deployment
 
@@ -195,8 +209,8 @@ Add an object to `sideProjects` in `src/constant/index.tsx` following the `Proje
 
 1. Create `src/pages/new-page.tsx`
 2. Add an entry to `menuLinks` in `src/constant/index.tsx`
-3. Wrap the page content in `<Container maxW="container.lg" mt={["5", "10"]} mb={["5", "10"]}>` to stay consistent with other pages
-4. Use `PageSlideFade` + `StaggerChildren` for entry animations
+3. Wrap the page content in `<Container maxW="container.lg" my={{ base: 8, md: 12 }} px={{ base: 4, md: 6 }}>` to stay consistent with other pages
+4. Start with `<PageHeader title subtitle />` and wrap content in `FadeIn` for entry animations
 
 ## Notes for AI Assistants
 

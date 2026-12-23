@@ -1,136 +1,80 @@
 import React from "react";
-import {
-  Box,
-  Heading,
-  Avatar,
-  Link,
-  Flex,
-  ButtonGroup,
-  Button,
-  Text,
-  VStack,
-  HStack,
-  useColorModeValue,
-} from "@chakra-ui/react";
-import { resume } from "../../constant";
+import { Box, Button, Flex, Heading, Text } from "@chakra-ui/react";
+import NextLink from "next/link";
+import { FiMail } from "react-icons/fi";
+import { resume, siteConfig } from "../../constant";
 import SocialButton from "../SocialButton";
-import { BiPhoneCall } from "react-icons/bi";
+import FadeIn from "../FadeIn";
+import ProfileImage from "../ProfileImage";
 import SpotifySection from "./SpotifySection";
 import { SpotifySong } from "../../types/spotify";
-import { MotionFlex, MotionBox } from "../../utils/motion";
 
 interface IProfileSection {
-  song: SpotifySong;
+  song?: SpotifySong;
 }
 
 const ProfileSection: React.FC<IProfileSection> = ({ song }) => {
   return (
-    <Box>
-      <MotionFlex
+    <>
+      <FadeIn
+        display="flex"
         alignItems="center"
         justifyContent="space-between"
-        opacity="0"
-        initial={{
-          opacity: 0,
-          translateY: 30,
-        }}
-        animate={{
-          opacity: 1,
-          translateY: 0,
-          transition: {
-            type: "spring",
-            stiffness: 200,
-            damping: 20,
-            duration: 0.6,
-          },
-        }}
+        gap={6}
       >
-        <VStack align="start" spacing={3} flex={1}>
+        <Box>
           <Heading
             as="h1"
-            fontSize={{ base: "32px", md: "44px", lg: "54px" }}
+            fontSize={{ base: "32px", sm: "36px", md: "44px", lg: "54px" }}
             fontWeight="800"
             letterSpacing="-0.03em"
             lineHeight="1.1"
           >
-            Hey, I'm{" "}
-            <Box
-              as="span"
-              bgGradient="linear(to-r, #7c5cff, #5b9cff)"
-              bgClip="text"
-            >
+            Hey, I&apos;m{" "}
+            <Box as="span" className="gradient-text">
               Kevin
-            </Box>
-            {" "}
-            <span className="waving-hand">👋</span>
+            </Box>{" "}
+            <span className="waving-hand" aria-hidden="true">
+              👋
+            </span>
           </Heading>
           <Text
+            mt={3}
             fontSize={{ base: "md", md: "lg" }}
-            fontWeight="400"
             lineHeight="1.7"
-            color={useColorModeValue("gray.600", "whiteAlpha.700")}
-            maxW="520px"
+            color="text.secondary"
+            maxW="540px"
           >
-            Software engineer intern exploring new technologies and frameworks.
-            In my free time, I enjoy basketball, running, and music.
+            {siteConfig.author.bio}
           </Text>
-        </VStack>
-
-        <MotionBox
-          whileHover={{ scale: 1.08, rotate: 3 }}
-          transition={{ type: "spring", stiffness: 350, damping: 20 }}
-          ml={6}
-          display={{ base: "none", md: "block" }}
-        >
-          <Avatar
-            name="Kevin Hu"
-            src="/profile_picture.png"
-            size="2xl"
-            border="3px solid"
-            borderColor={useColorModeValue(
-              "rgba(120, 80, 255, 0.25)",
-              "rgba(120, 80, 255, 0.35)"
-            )}
-            boxShadow="0 0 40px rgba(120, 80, 255, 0.2)"
-          />
-        </MotionBox>
-      </MotionFlex>
-
-      <MotionBox
-        initial={{ opacity: 0, y: 20 }}
-        animate={{
-          opacity: 1,
-          y: 0,
-          transition: { delay: 0.2, type: "spring", stiffness: 200, damping: 20 },
-        }}
-      >
-        <HStack mt={5} spacing={3} flexWrap="wrap">
-          <SocialButton social={resume} />
-          <Link href={"/contact"} style={{ textDecoration: "none" }}>
+          <Flex mt={5} gap={3} flexWrap="wrap">
             <Button
-              size="sm"
-              bgGradient="linear(to-r, #7c5cff, #5b9cff)"
-              color="white"
-              rounded="full"
+              as={NextLink}
+              href="/contact"
+              variant="gradient"
+              h="44px"
               px={5}
-              leftIcon={<BiPhoneCall />}
-              _hover={{
-                bgGradient: "linear(to-r, #6b4ced, #4a8bff)",
-                transform: "scale(1.05) translateY(-1px)",
-                boxShadow: "0 8px 25px rgba(120, 80, 255, 0.35)",
-              }}
-              transition="all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)"
+              fontSize="sm"
+              leftIcon={<FiMail />}
             >
               Contact Me
             </Button>
-          </Link>
-        </HStack>
-      </MotionBox>
+            <SocialButton social={resume} />
+          </Flex>
+        </Box>
 
-      <Box mt={6}>
+        <ProfileImage
+          size={136}
+          alt={siteConfig.author.name}
+          display={{ base: "none", md: "block" }}
+          boxShadow="0 0 40px rgba(120, 80, 255, 0.2)"
+        />
+      </FadeIn>
+
+      <FadeIn index={1} mt={{ base: 6, md: 8 }}>
         <SpotifySection song={song} />
-      </Box>
-    </Box>
+      </FadeIn>
+    </>
   );
 };
 

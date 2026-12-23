@@ -17,33 +17,43 @@ import {
   FaInstagram,
   FaJava,
 } from "react-icons/fa";
-import { CgAlbum } from "react-icons/cg";
+import { FiFileText } from "react-icons/fi";
 import { TbBrandNextjs } from "react-icons/tb";
+import { Company } from "../types/company";
 
 const menuLinks = [
   { name: "About Me", route: "/" },
   { name: "Experience", route: "/experience" },
   { name: "Projects", route: "/project" },
-  { name: "Github", route: "/github" },
+  { name: "GitHub", route: "/github" },
   { name: "Contact", route: "/contact" },
 ];
+
+const githubUrl = "https://github.com/kev0921";
+const email = "kevinh.hu@mail.utoronto.ca";
 
 const siteConfig = {
   copyright: `Copyright © ${new Date().getFullYear()} Kevin Hu. All Rights Reserved.`,
   webringMember: "kevin-hu",
+  url: "https://kevinhu04.netlify.app",
+  description:
+    "Portfolio of Kevin Hu, a software engineer and Computer Science student at the University of Toronto: experience, projects and contact details.",
   author: {
     name: "Kevin Hu",
+    avatar: "/profile_picture.png",
+    bio: "Software engineer intern exploring new technologies and frameworks. In my free time, I enjoy basketball, running, and music.",
+    email,
     accounts: [
       {
-        url: "https://github.com/kev0921",
+        url: githubUrl,
         icon: <FaGithub />,
-        name: "Github",
+        name: "GitHub",
         type: "gray",
       },
       {
         url: "https://www.linkedin.com/in/kevinhu04/",
         icon: <FaLinkedin />,
-        name: "Linkedin",
+        name: "LinkedIn",
         type: "linkedin",
       },
       {
@@ -53,9 +63,9 @@ const siteConfig = {
         type: "pink",
       },
       {
-        url: "mailto:kevinh.hu@mail.utoronto.ca",
+        url: `mailto:${email}`,
         icon: <SiGmail />,
-        name: "Gmail",
+        name: "Email",
         type: "red",
       },
     ],
@@ -64,7 +74,7 @@ const siteConfig = {
 
 const resume = {
   href: "/resume.pdf",
-  icon: <CgAlbum />,
+  icon: <FiFileText />,
   name: "Resume",
 };
 
@@ -80,12 +90,12 @@ const techStacks = [
     url: "https://spring.io/projects/spring-boot",
   },
   {
-    name: "NextJS",
+    name: "Next.js",
     icon: <TbBrandNextjs fontSize="20px" />,
     url: "https://nextjs.org/",
   },
   {
-    name: "Typescript",
+    name: "TypeScript",
     icon: <SiTypescript fontSize="20px" />,
     url: "https://www.typescriptlang.org/",
   },
@@ -111,7 +121,7 @@ const techStacks = [
   },
 ];
 
-const companies = [
+const companies: Company[] = [
   {
     title: "Government of Ontario",
     alt: "Government of Ontario image",
@@ -130,6 +140,7 @@ const companies = [
     ],
     period: "Jan 2026 - Aug 2026",
     logo: "/GovernmentOntarioLogo.jpg",
+    logoFill: true,
   },
   {
     title: "PointClickCare",
@@ -166,7 +177,7 @@ const companies = [
       "Jest",
       "Git",
     ],
-    period: "September 2024 - April 2025",
+    period: "Sep 2024 - Apr 2025",
     logo: "/mengaloLogo.png",
   },
   {
@@ -183,7 +194,7 @@ const companies = [
       "Swagger UI",
       "Git",
     ],
-    period: "June 2024 - August 2024",
+    period: "Jun 2024 - Aug 2024",
     logo: "/digitalCloudServiceLogo.png",
   },
   {
@@ -192,7 +203,7 @@ const companies = [
     url: "https://orchardfamilydentistry.ca/",
     role: "Software Developer",
     skills: ["React", "Tailwind CSS", "JavaScript", "Git"],
-    period: "July 2023 - March 2024",
+    period: "Jul 2023 - Mar 2024",
     logo: "/OrchardFamilyDentistryLogo.png",
   },
   {
@@ -201,7 +212,7 @@ const companies = [
     url: "https://www.rchumanresourcesassociation.ca/",
     role: "Web Developer",
     skills: ["HTML", "CSS", "JavaScript", "Bootstrap", "React", "Git"],
-    period: "November 2022 - April 2023",
+    period: "Nov 2022 - Apr 2023",
     logo: "/uoftLogo.png",
   },
   {
@@ -210,7 +221,7 @@ const companies = [
     url: "https://rhhsstuco.ca/clubs",
     role: "General Executive",
     skills: ["Arduino", "C++"],
-    period: "October 2021 - April 2022",
+    period: "Oct 2021 - Apr 2022",
     logo: "/rhhsRobotics.png",
   },
   {
@@ -219,12 +230,12 @@ const companies = [
     url: "http://www.yrdsb.ca/schools/trilliumwoods.ps/Pages/default.aspx",
     role: "Volunteer",
     skills: ["Communication", "Leadership", "Team Work", "Organization"],
-    period: "September 2018 - February 2019",
+    period: "Sep 2018 - Feb 2019",
     logo: "/yrdsbLogo.png",
   },
 ];
 
-const educations = [
+const educations: Company[] = [
   {
     title: "University of Toronto (UTSG)",
     alt: "utsg image",
@@ -237,7 +248,7 @@ const educations = [
       "Software Tools and Systems Programming",
       "ASIP",
     ],
-    period: "Sept 2022 - May 2027",
+    period: "Sep 2022 - May 2027",
     logo: "/uoftLogo.png",
   },
 ];
@@ -301,7 +312,7 @@ const sideProjects = [
     imageUrl: "/CSCShell.png",
     alt: "CSCShell",
     summary:
-      "CSCShell is a shell similar to POSIX sh and BASH. It supports common functions such as comments, variable assignment and usage, script execution, cd commanbd, using system calls to start executables, file redirection, piping, and more.",
+      "CSCShell is a shell similar to POSIX sh and BASH. It supports common functions such as comments, variable assignment and usage, script execution, cd commands, using system calls to start executables, file redirection, piping, and more.",
     link: "https://github.com/kev0921/CSCShell",
     tech: ["C"],
   },
@@ -310,7 +321,7 @@ const sideProjects = [
     imageUrl: "/text-me.png",
     alt: "TextMe",
     summary:
-      "TextMe is a full stack chat app. Users can create their own account using their google account, add friends, and chat in real time with their friends.",
+      "TextMe is a full stack chat app. Users can create their own account using their Google account, add friends, and chat in real time with their friends.",
     link: "https://github.com/kev0921/text-me",
     tech: [
       "TypeScript",
@@ -337,7 +348,7 @@ const sideProjects = [
     imageUrl: "/MelodyMatch.png",
     alt: "MelodyMatch",
     summary:
-      "MelodyMatch is a Spotify song recommendation app. Connect your spotify account to our app and, with a click of a button, generate a list of songs that are taylored to your preferences.",
+      "MelodyMatch is a Spotify song recommendation app. Connect your Spotify account to our app and, with a click of a button, generate a list of songs that are tailored to your preferences.",
     link: "https://github.com/Manal-jpg/csc111-group-project",
     tech: ["Python", "Spotipy", "Tkinter", "Bottle"],
   },
@@ -357,7 +368,7 @@ const sideProjects = [
     summary:
       "HomeworkPal is a homework task tracker. It allows users to create their own accounts and save and create their own tasks and track the completion of those tasks.",
     link: "https://github.com/kev0921/Homework-Pal",
-    tech: ["TypeScript", "MongoDB", "Express", "React", "Node.js", "ChakraUI"],
+    tech: ["TypeScript", "MongoDB", "Express", "React", "Node.js", "Chakra UI"],
   },
   {
     name: "Portfolio Website",
@@ -370,9 +381,9 @@ const sideProjects = [
       "TypeScript",
       "Next.js",
       "React",
-      "ChakraUI",
+      "Chakra UI",
       "Spotify API",
-      "Github API",
+      "GitHub API",
     ],
   },
   {
@@ -380,9 +391,9 @@ const sideProjects = [
     imageUrl: "/ClubWebsite.png",
     alt: "Club Website",
     summary:
-      "This is the website I created with a team of web developers for the RCHRA club at UofT. This website provides information on upcoming club events, infromation about the club, and more.",
+      "This is the website I created with a team of web developers for the RCHRA club at UofT. This website provides information on upcoming club events, information about the club, and more.",
     link: "https://github.com/jaeyonglee3/RCHRA-Website",
-    tech: ["Javascript", "Bootstrap", "CSS", "HTML", "React"],
+    tech: ["JavaScript", "Bootstrap", "CSS", "HTML", "React"],
   },
   {
     name: "Maze Solver Robot",
@@ -399,6 +410,7 @@ export {
   menuLinks,
   techStacks,
   siteConfig,
+  githubUrl,
   resume,
   companies,
   educations,

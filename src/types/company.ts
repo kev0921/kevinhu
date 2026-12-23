@@ -6,4 +6,6 @@ export type Company = {
   skills: string[];
   period: string;
   logo: string;
+  /** Fill the tile. Use for logos with a lot of empty space around them. */
+  logoFill?: boolean;
 }

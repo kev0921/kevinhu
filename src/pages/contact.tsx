@@ -1,29 +1,46 @@
 import React, { useRef, useState } from "react";
 import {
+  Button,
   Container,
-  Box,
   FormControl,
   FormLabel,
-  Flex,
-  Button,
   Input,
-  Heading,
-  Textarea,
+  Link,
   Text,
-  useColorModeValue,
-  useToast,
+  Textarea,
   VStack,
+  useToast,
 } from "@chakra-ui/react";
-import ErrorMessage from "../components/ErrorMessage";
 import emailjs from "emailjs-com";
-import { MotionBox } from "../utils/motion";
 import { BiSend } from "react-icons/bi";
+import ErrorMessage from "../components/ErrorMessage";
+import FadeIn from "../components/FadeIn";
+import GlassCard from "../components/GlassCard";
+import PageHeader from "../components/PageHeader";
+import { siteConfig } from "../constant";
 
 interface IContactPage {
-  emailjsServiceId: string;
-  emailjsUserId: string;
-  templateId: string;
+  emailjsServiceId: string | null;
+  emailjsUserId: string | null;
+  templateId: string | null;
 }
+
+const fieldStyles = {
+  bg: "input.bg",
+  border: "1px solid",
+  borderColor: "input.border",
+  borderRadius: "16px",
+  fontSize: "md",
+  _placeholder: { color: "text.muted" },
+  _hover: { borderColor: "accent.border" },
+  _focusVisible: { borderColor: "accent.text", boxShadow: "outline" },
+};
+
+const labelStyles = {
+  fontSize: "sm",
+  fontWeight: "600",
+  color: "text.secondary",
+};
 
 const ContactPage: React.FC<IContactPage> = ({
   emailjsServiceId,
@@ -32,253 +49,118 @@ const ContactPage: React.FC<IContactPage> = ({
 }) => {
   const toast = useToast();
   const form = useRef<HTMLFormElement | null>(null);
-
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const { email } = siteConfig.author;
 
-  const clearInput = () => {
-    setName("");
-    setEmail("");
-    setMessage("");
-    setIsLoading(false);
-  };
-
-  const sendEmail = (e: any) => {
+  const sendEmail = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!form.current) return;
+    setError("");
     setIsLoading(true);
 
-    emailjs
-      .sendForm(emailjsServiceId, templateId, form.current!, emailjsUserId)
-      .then(
-        (result) => {
-          clearInput();
-          toast({
-            title: "Email sent.",
-            description:
-              "You had successfully sent the email. I will reply your email ASAP. Thank you!",
-            status: "success",
-            duration: 9000,
-            isClosable: true,
-          });
-        },
-        (error) => {
-          clearInput();
-          toast({
-            title: "Email not sent.",
-            description: error.text,
-            status: "error",
-            duration: 9000,
-            isClosable: true,
-          });
-        }
+    try {
+      if (!emailjsServiceId || !templateId || !emailjsUserId) {
+        throw new Error("EmailJS is not configured");
+      }
+      await emailjs.sendForm(
+        emailjsServiceId,
+        templateId,
+        form.current,
+        emailjsUserId
       );
+      form.current.reset();
+      toast({
+        title: "Message sent",
+        description: "Thanks for reaching out! I'll reply as soon as I can.",
+        status: "success",
+        duration: 9000,
+        isClosable: true,
+      });
+    } catch (err) {
+      // Keep what they typed so they can retry or copy it into an email.
+      console.error("Contact form failed:", err);
+      setError(
+        `Your message couldn't be sent. It's still here, so you can try again or email me at ${email}.`
+      );
+    } finally {
+      setIsLoading(false);
+    }
   };
 
-  const inputBg = useColorModeValue(
-    "rgba(255, 255, 255, 0.5)",
-    "rgba(255, 255, 255, 0.04)"
-  );
-  const inputBorder = useColorModeValue(
-    "rgba(255, 255, 255, 0.6)",
-    "rgba(255, 255, 255, 0.08)"
-  );
-  const inputFocusBorder = useColorModeValue("#7c5cff", "#a78bfa");
-  const subtitleColor = useColorModeValue("gray.500", "whiteAlpha.500");
-
   return (
-    <Container maxW="container.md" mt={["6", "10"]} mb={["6", "10"]} px={[4, 4, 6]}>
-      <MotionBox
-        initial={{ opacity: 0, y: 30 }}
-        animate={{
-          opacity: 1,
-          y: 0,
-          transition: { type: "spring", stiffness: 200, damping: 20 },
-        }}
-      >
-        <Flex width="full" align="center" justifyContent="center">
-          <Box
-            className="bento-item"
-            p={8}
-            w="100%"
-            bg={useColorModeValue(
-              "rgba(255, 255, 255, 0.5)",
-              "rgba(255, 255, 255, 0.04)"
-            )}
-            border="1px solid"
-            borderColor={useColorModeValue(
-              "rgba(255, 255, 255, 0.7)",
-              "rgba(255, 255, 255, 0.08)"
-            )}
-            sx={{
-              backdropFilter: "blur(24px) saturate(180%)",
-              WebkitBackdropFilter: "blur(24px) saturate(180%)",
-            }}
-          >
-            <VStack align="start" spacing={2} mb={6}>
-              <Heading
-                as="h1"
-                fontSize={{ base: "28px", md: "36px" }}
-                fontWeight="800"
-                letterSpacing="-0.03em"
+    <Container maxW="container.md" my={{ base: 8, md: 12 }} px={{ base: 4, md: 6 }}>
+      <PageHeader
+        title="Get in Touch"
+        subtitle="Have a question or want to work together? Drop me a message!"
+      />
+      <FadeIn index={1}>
+        <GlassCard p={{ base: 5, md: 8 }}>
+          <form ref={form} onSubmit={sendEmail}>
+            <VStack spacing={5} align="stretch">
+              <FormControl isRequired>
+                <FormLabel {...labelStyles}>Name</FormLabel>
+                <Input
+                  name="user_name"
+                  type="text"
+                  autoComplete="name"
+                  placeholder="Your name"
+                  size="lg"
+                  {...fieldStyles}
+                />
+              </FormControl>
+
+              <FormControl isRequired>
+                <FormLabel {...labelStyles}>Email</FormLabel>
+                <Input
+                  name="user_email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="your@email.com"
+                  size="lg"
+                  {...fieldStyles}
+                />
+              </FormControl>
+
+              <FormControl isRequired>
+                <FormLabel {...labelStyles}>Message</FormLabel>
+                <Textarea
+                  name="message"
+                  placeholder="Type your message..."
+                  size="lg"
+                  rows={5}
+                  {...fieldStyles}
+                />
+              </FormControl>
+
+              {error && <ErrorMessage message={error} />}
+
+              <Button
+                type="submit"
+                variant="gradient"
+                size="lg"
+                fontSize="md"
+                isLoading={isLoading}
+                loadingText="Sending..."
+                leftIcon={<BiSend />}
               >
-                Get in Touch{" "}
-                <Box as="span" fontSize="inherit">
-                  💬
-                </Box>
-              </Heading>
-              <Text fontSize="sm" fontWeight="500" color={subtitleColor}>
-                Have a question or want to work together? Drop me a message!
-              </Text>
+                Send Message
+              </Button>
             </VStack>
+          </form>
 
-            <Box textAlign="left">
-              <form ref={form} onSubmit={sendEmail}>
-                {error && <ErrorMessage message={error} />}
-                <VStack spacing={5}>
-                  <FormControl isRequired>
-                    <FormLabel
-                      fontSize="sm"
-                      fontWeight="600"
-                      color={subtitleColor}
-                    >
-                      Name
-                    </FormLabel>
-                    <Input
-                      id="contact-name"
-                      name="user_name"
-                      type="text"
-                      value={name}
-                      placeholder="Your Name"
-                      size="lg"
-                      onChange={(event) =>
-                        setName(event.currentTarget.value)
-                      }
-                      bg={inputBg}
-                      border="1px solid"
-                      borderColor={inputBorder}
-                      borderRadius="16px"
-                      _focus={{
-                        borderColor: inputFocusBorder,
-                        boxShadow: `0 0 0 2px ${inputFocusBorder}40`,
-                      }}
-                      _hover={{
-                        borderColor: useColorModeValue(
-                          "rgba(120,80,255,0.2)",
-                          "rgba(120,80,255,0.3)"
-                        ),
-                      }}
-                      transition="all 0.25s"
-                    />
-                  </FormControl>
-
-                  <FormControl isRequired>
-                    <FormLabel
-                      fontSize="sm"
-                      fontWeight="600"
-                      color={subtitleColor}
-                    >
-                      Email
-                    </FormLabel>
-                    <Input
-                      id="contact-email"
-                      name="user_email"
-                      type="email"
-                      value={email}
-                      placeholder="your@email.com"
-                      size="lg"
-                      onChange={(event) =>
-                        setEmail(event.currentTarget.value)
-                      }
-                      bg={inputBg}
-                      border="1px solid"
-                      borderColor={inputBorder}
-                      borderRadius="16px"
-                      _focus={{
-                        borderColor: inputFocusBorder,
-                        boxShadow: `0 0 0 2px ${inputFocusBorder}40`,
-                      }}
-                      _hover={{
-                        borderColor: useColorModeValue(
-                          "rgba(120,80,255,0.2)",
-                          "rgba(120,80,255,0.3)"
-                        ),
-                      }}
-                      transition="all 0.25s"
-                    />
-                  </FormControl>
-
-                  <FormControl isRequired>
-                    <FormLabel
-                      fontSize="sm"
-                      fontWeight="600"
-                      color={subtitleColor}
-                    >
-                      Message
-                    </FormLabel>
-                    <Textarea
-                      id="contact-message"
-                      name="message"
-                      value={message}
-                      placeholder="Type your message..."
-                      size="lg"
-                      rows={5}
-                      onChange={(event) =>
-                        setMessage(event.currentTarget.value)
-                      }
-                      bg={inputBg}
-                      border="1px solid"
-                      borderColor={inputBorder}
-                      borderRadius="16px"
-                      _focus={{
-                        borderColor: inputFocusBorder,
-                        boxShadow: `0 0 0 2px ${inputFocusBorder}40`,
-                      }}
-                      _hover={{
-                        borderColor: useColorModeValue(
-                          "rgba(120,80,255,0.2)",
-                          "rgba(120,80,255,0.3)"
-                        ),
-                      }}
-                      transition="all 0.25s"
-                    />
-                  </FormControl>
-
-                  <MotionBox
-                    w="100%"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                  >
-                    <Button
-                      type="submit"
-                      value="Send"
-                      width="full"
-                      mt={2}
-                      size="lg"
-                      isLoading={isLoading}
-                      loadingText="Sending..."
-                      bgGradient="linear(to-r, #7c5cff, #5b9cff)"
-                      color="white"
-                      rounded="16px"
-                      leftIcon={<BiSend />}
-                      _hover={{
-                        bgGradient: "linear(to-r, #6b4ced, #4a8bff)",
-                        boxShadow: "0 8px 30px rgba(120, 80, 255, 0.35)",
-                      }}
-                      transition="all 0.3s"
-                    >
-                      Send Message
-                    </Button>
-                  </MotionBox>
-                </VStack>
-              </form>
-            </Box>
-          </Box>
-        </Flex>
-      </MotionBox>
+          <Text mt={5} fontSize="sm" color="text.muted" textAlign="center">
+            Prefer email?{" "}
+            <Link
+              href={`mailto:${email}`}
+              color="accent.text"
+              textDecoration="underline"
+            >
+              {email}
+            </Link>
+          </Text>
+        </GlassCard>
+      </FadeIn>
     </Container>
   );
 };
@@ -286,11 +168,13 @@ const ContactPage: React.FC<IContactPage> = ({
 export default ContactPage;
 
 export async function getStaticProps() {
+  // Next.js can't serialise `undefined`, so a missing variable must become null
+  // or the whole build fails.
   return {
     props: {
-      emailjsServiceId: process.env.EMAILJS_SERVICE_ID,
-      emailjsUserId: process.env.EMAILJS_USER_ID,
-      templateId: process.env.EMAILJS_TEMPLATE_ID,
+      emailjsServiceId: process.env.EMAILJS_SERVICE_ID ?? null,
+      emailjsUserId: process.env.EMAILJS_USER_ID ?? null,
+      templateId: process.env.EMAILJS_TEMPLATE_ID ?? null,
     },
   };
 }
