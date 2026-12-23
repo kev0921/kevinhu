@@ -6,7 +6,6 @@ interface IPageLayout {
   children: React.ReactNode;
   title: string;
   description?: string;
-  keywords?: string;
   image?: string;
 }
 
@@ -20,7 +19,6 @@ const PageLayout: React.FC<IPageLayout> = ({
   children,
   title,
   description,
-  keywords,
   image,
 }) => {
   return (
@@ -28,7 +26,6 @@ const PageLayout: React.FC<IPageLayout> = ({
       <Meta
         title={title}
         description={description}
-        keywords={keywords}
         image={image}
       />
       <motion.main

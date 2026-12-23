@@ -1,47 +1,46 @@
 import Head from "next/head";
-
 import { useRouter } from "next/router";
 import React from "react";
-import { capitalise } from "../utils/capitalise";
+import { menuLinks, siteConfig } from "../constant";
 
 type IMeta = {
   title?: string;
   description?: string;
-  keywords?: string;
   image?: string;
 };
 
 const Meta: React.FC<IMeta> = ({
   title,
-  description = "A ReactJS/React Native developer, Android developer, UI / UX designer and tech enthusiast.",
-  keywords = "React, Android, Javascript, Typescript ,Kotlin, Java",
-  image = "https://res.cloudinary.com/teo1996/image/upload/v1681184234/lkauudqm9kgkrkmt6mvv.png",
+  description = siteConfig.description,
+  image = `${siteConfig.url}${siteConfig.author.avatar}`,
 }) => {
-  const router = useRouter();
+  const { pathname } = useRouter();
+  const { name } = siteConfig.author;
 
-  let pageTitle;
-  if (router.pathname === "/") {
-    pageTitle = "Kevin | Software Engineer";
-  } else {
-    const path = router.pathname.split("/").pop();
-    pageTitle = `Kevin | ${capitalise(path)}`;
+  let pageTitle = `${name} | Software Engineer`;
+  if (title) {
+    pageTitle = `${title} | ${name}`;
+  } else if (pathname === "/404") {
+    pageTitle = `Page not found | ${name}`;
+  } else if (pathname !== "/") {
+    const page = menuLinks.find((link) => link.route === pathname);
+    pageTitle = page ? `${page.name} | ${name}` : name;
   }
+
+  const url = `${siteConfig.url}${pathname === "/" ? "" : pathname}`;
 
   return (
     <Head>
-      <meta name="viewport" content="width=device-width, initial-scale=1" />
-      <meta charSet="utf-8" />
-      <meta name="keywords" content={keywords} />
-      <meta name="description" content={description} />
-      <meta property="og:title" content={pageTitle} />
-      <meta property="og:image" content={image} />
-      <meta property="og:description" content={description} />
-      <meta property="og:site_name" content={pageTitle} />
-      <meta name="twitter:title" content={pageTitle} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={image} />
-      <meta name="twitter:card" content="summary_large_image" />
       <title>{pageTitle}</title>
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <meta name="description" content={description} key="description" />
+      <meta property="og:type" content="website" key="og:type" />
+      <meta property="og:url" content={url} key="og:url" />
+      <meta property="og:title" content={pageTitle} key="og:title" />
+      <meta property="og:description" content={description} key="og:description" />
+      <meta property="og:image" content={image} key="og:image" />
+      <meta property="og:site_name" content={name} key="og:site_name" />
+      <meta name="twitter:card" content="summary" key="twitter:card" />
     </Head>
   );
 };

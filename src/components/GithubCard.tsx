@@ -1,17 +1,17 @@
 import React from "react";
 import {
   Box,
-  useColorModeValue,
-  VStack,
-  Text,
+  Flex,
+  Heading,
   HStack,
   Icon,
-  Flex,
-  Tooltip,
+  LinkBox,
+  LinkOverlay,
+  Text,
 } from "@chakra-ui/react";
-import { MotionBox } from "../utils/motion";
 import { FiGithub } from "react-icons/fi";
 import { BiStar, BiGitRepoForked } from "react-icons/bi";
+import GlassCard from "./GlassCard";
 import { GitRepo } from "../types/gitRepo";
 
 interface IGithubCard {
@@ -37,110 +37,80 @@ const languageColors: Record<string, string> = {
 };
 
 const GithubCard: React.FC<IGithubCard> = ({ gitRepo }) => {
-  const langColor = gitRepo.language
-    ? languageColors[gitRepo.language] ?? "#888"
-    : "#888";
-
-  const cardBg = useColorModeValue(
-    "rgba(255, 255, 255, 0.5)",
-    "rgba(255, 255, 255, 0.04)"
-  );
-  const cardBorder = useColorModeValue(
-    "rgba(255, 255, 255, 0.7)",
-    "rgba(255, 255, 255, 0.08)"
-  );
+  const { name, description, language, stargazers_count, forks_count } = gitRepo;
 
   return (
-    <MotionBox
-      whileHover={{ y: -5, scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
-      transition={{ type: "spring", stiffness: 350, damping: 22 }}
+    <LinkBox
+      as={GlassCard}
+      interactive
+      display="flex"
+      flexDirection="column"
+      gap={2}
+      h="100%"
+      minH="130px"
+      p={5}
     >
-      <Box
-        className="bento-item"
-        py={4}
-        px={5}
-        bg={cardBg}
-        border="1px solid"
-        borderColor={cardBorder}
-        sx={{
-          backdropFilter: "blur(20px) saturate(180%)",
-          WebkitBackdropFilter: "blur(20px) saturate(180%)",
-        }}
-        _hover={{
-          borderColor: langColor,
-          boxShadow: `0 8px 32px ${langColor}20, 0 0 0 1px ${langColor}30`,
-        }}
-        transition="all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)"
-        minH="130px"
-        cursor="pointer"
-        onClick={() => window.open(gitRepo.clone_url)}
-      >
-        <VStack overflow="hidden" align="start" spacing={2}>
-          <Flex justifyContent="space-between" width="100%">
-            <Tooltip hasArrow label={gitRepo.clone_url} placement="top">
-              <HStack cursor="pointer" spacing={2}>
-                <Icon as={FiGithub} boxSize="1em" color={langColor} />
-                <Text
-                  fontSize="sm"
-                  noOfLines={1}
-                  fontWeight="700"
-                  bgGradient={`linear(to-r, ${langColor}, #7c5cff)`}
-                  bgClip="text"
-                >
-                  {gitRepo.name}
-                </Text>
-              </HStack>
-            </Tooltip>
-            <HStack spacing={3}>
-              <HStack spacing={1} color="yellow.400">
-                <Icon as={BiStar} boxSize="0.9em" />
-                <Text fontSize="xs" fontWeight="600">
-                  {gitRepo.stargazers_count}
-                </Text>
-              </HStack>
-              {gitRepo.forks_count > 0 && (
-                <HStack spacing={1} color={useColorModeValue("gray.500", "whiteAlpha.600")}>
-                  <Icon as={BiGitRepoForked} boxSize="0.9em" />
-                  <Text fontSize="xs" fontWeight="600">
-                    {gitRepo.forks_count}
-                  </Text>
-                </HStack>
-              )}
-            </HStack>
-          </Flex>
-
-          {gitRepo.language && (
-            <HStack spacing={2}>
-              <Box
-                w="8px"
-                h="8px"
-                borderRadius="full"
-                bg={langColor}
-                boxShadow={`0 0 8px ${langColor}60`}
-                flexShrink={0}
-              />
-              <Text
-                fontSize="xs"
-                fontWeight="600"
-                color={useColorModeValue("gray.500", "whiteAlpha.500")}
-              >
-                {gitRepo.language}
-              </Text>
-            </HStack>
-          )}
-
-          <Text
-            fontSize="sm"
-            noOfLines={2}
-            color={useColorModeValue("gray.600", "whiteAlpha.600")}
-            lineHeight="1.6"
+      <HStack spacing={2} align="start">
+        <Icon as={FiGithub} mt="3px" color="text.muted" aria-hidden="true" />
+        <Heading
+          as="h2"
+          fontSize="md"
+          fontWeight="700"
+          minW={0}
+          overflowWrap="anywhere"
+        >
+          <LinkOverlay
+            href={gitRepo.html_url}
+            isExternal
+            _focusVisible={{ outline: "none" }}
           >
-            {gitRepo.description}
-          </Text>
-        </VStack>
-      </Box>
-    </MotionBox>
+            {name}
+          </LinkOverlay>
+        </Heading>
+      </HStack>
+
+      <Text
+        fontSize="sm"
+        lineHeight="1.6"
+        color={description ? "text.secondary" : "text.muted"}
+      >
+        {description || "No description yet."}
+      </Text>
+
+      <Flex
+        mt="auto"
+        pt={1}
+        gap={4}
+        fontSize="xs"
+        fontWeight="600"
+        color="text.muted"
+      >
+        {language && (
+          <HStack spacing={2}>
+            <Box
+              boxSize="10px"
+              borderRadius="full"
+              bg={languageColors[language] ?? "#888"}
+              border="1px solid"
+              borderColor="card.border"
+            />
+            <Text as="span">{language}</Text>
+          </HStack>
+        )}
+        {stargazers_count > 0 && (
+          <HStack spacing={1}>
+            <Icon as={BiStar} boxSize={4} role="img" aria-label="Stars" />
+            <Text as="span">{stargazers_count}</Text>
+          </HStack>
+        )}
+        {forks_count > 0 && (
+          <HStack spacing={1}>
+            <Icon as={BiGitRepoForked} boxSize={4} role="img" aria-label="Forks" />
+            <Text as="span">{forks_count}</Text>
+          </HStack>
+        )}
+      </Flex>
+    </LinkBox>
   );
 };
 

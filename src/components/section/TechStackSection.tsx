@@ -1,67 +1,28 @@
 import React from "react";
-import {
-  Heading,
-  Text,
-  Grid,
-  useColorModeValue,
-  Box,
-} from "@chakra-ui/react";
+import { Heading, Text, SimpleGrid } from "@chakra-ui/react";
 import StackCard from "../StackCard";
 import { techStacks } from "../../constant";
-import { MotionBox } from "../../utils/motion";
 
 const TechStackSection = () => {
   return (
-    <MotionBox
-      initial={{ opacity: 0, y: 30 }}
-      animate={{
-        opacity: 1,
-        y: 0,
-        transition: { delay: 0.3, type: "spring", stiffness: 200, damping: 20 },
-      }}
-    >
-      <Box mb={4}>
-        <Heading
-          as="h2"
-          fontSize={{ base: "22px", md: "26px", lg: "30px" }}
-          fontWeight="700"
-          letterSpacing="-0.02em"
-        >
-          Tech Stack
-        </Heading>
-        <Text
-          fontSize="sm"
-          fontWeight="500"
-          color={useColorModeValue("gray.500", "whiteAlpha.500")}
-          mt={1}
-        >
-          Tools and technologies I work with
-        </Text>
-      </Box>
-      <Grid
-        templateColumns="repeat(auto-fit, minmax(160px, 1fr))"
-        gap={3}
+    <>
+      <Heading
+        as="h2"
+        fontSize={{ base: "22px", md: "26px" }}
+        fontWeight="700"
+        letterSpacing="-0.02em"
       >
-        {techStacks.map((stack, index) => (
-          <MotionBox
-            key={stack?.name}
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{
-              opacity: 1,
-              scale: 1,
-              transition: {
-                delay: 0.4 + index * 0.05,
-                type: "spring",
-                stiffness: 300,
-                damping: 20,
-              },
-            }}
-          >
-            <StackCard stack={stack} />
-          </MotionBox>
+        Tech Stack
+      </Heading>
+      <Text mt={1} mb={4} fontSize="sm" color="text.muted">
+        Tools and technologies I work with
+      </Text>
+      <SimpleGrid columns={{ base: 2, md: 4, lg: 2 }} spacing={3}>
+        {techStacks.map((stack) => (
+          <StackCard key={stack.name} stack={stack} />
         ))}
-      </Grid>
-    </MotionBox>
+      </SimpleGrid>
+    </>
   );
 };
 

@@ -1,98 +1,61 @@
 import React from "react";
-import {
-  Stack,
-  IconButton,
-  Link,
-  Box,
-  Text,
-  useColorModeValue,
-  Flex,
-} from "@chakra-ui/react";
-import Script from "next/script";
+import { Box, Flex, HStack, IconButton, Link, Text } from "@chakra-ui/react";
 import { siteConfig } from "../constant";
 
-const iconProps = {
-  variant: "ghost",
-  size: "lg",
-  isRound: true,
-};
-
 const Footer = () => {
+  // The embed script fills in the webring element, so it has to load after the
+  // element exists. It must only be added once.
   React.useEffect(() => {
     const el = document.querySelector('div[data-webring="ca"]');
-    if (el && !el.shadowRoot) {
-      const script = document.createElement("script");
-      script.src = "https://webring.ca/embed.js";
-      script.defer = true;
-      document.body.appendChild(script);
-      return () => {
-        if (script.parentNode) {
-          script.parentNode.removeChild(script);
-        }
-      };
-    }
+    if (!el || el.shadowRoot) return;
+    const script = document.createElement("script");
+    script.src = "https://webring.ca/embed.js";
+    script.defer = true;
+    document.body.appendChild(script);
+    return () => script.remove();
   }, []);
 
   return (
-    <Stack
+    <Flex
       as="footer"
-      isInline
-      spacing={[1, 2]}
-      p={4}
-      pt={16}
-      pb={8}
-      justifyContent="space-between"
-      alignItems="center"
-      w={["100%", "90%", "90%"]}
+      direction={{ base: "column-reverse", md: "row" }}
+      align="center"
+      justify="space-between"
+      gap={4}
+      w="100%"
       maxW="container.lg"
       mx="auto"
+      px={{ base: 4, md: 6 }}
+      pt={{ base: 8, md: 12 }}
+      pb={8}
     >
-      <Flex
-        flexDirection={["column", "column", "row"]}
-        flexFlow={["column-reverse", "column-reverse"]}
-        justifyContent={["center", "space-between"]}
-        alignItems="center"
-        w="100%"
-      >
-        <Text
-          textAlign="center"
-          fontSize="xs"
-          fontWeight="500"
-          letterSpacing="0.04em"
-          color={useColorModeValue("gray.400", "whiteAlpha.400")}
-        >
-          © {new Date().getFullYear()} Kevin Hu
-        </Text>
+      <Text fontSize="sm" color="text.muted">
+        © {new Date().getFullYear()} {siteConfig.author.name}
+      </Text>
 
-        <Box textAlign="center" fontSize="sm">
-          <Box
-            as="div"
-            data-webring="ca"
-            data-member={siteConfig.webringMember}
+      <Box
+        data-webring="ca"
+        data-member={siteConfig.webringMember}
+        fontSize="sm"
+      />
+
+      <HStack spacing={1}>
+        {siteConfig.author.accounts.map((account) => (
+          <IconButton
+            key={account.name}
+            as={Link}
+            href={account.url}
+            isExternal={!account.url.startsWith("mailto:")}
+            aria-label={account.name}
+            icon={account.icon}
+            colorScheme={account.type}
+            variant="ghost"
+            size="lg"
+            isRound
           />
-        </Box>
-
-        <Box textAlign="center">
-          {siteConfig.author.accounts.map((sc, index) => (
-            <IconButton
-              key={index}
-              as={Link}
-              isExternal
-              aria-label={sc.name}
-              href={sc.url}
-              colorScheme={sc.type}
-              icon={sc.icon}
-              {...iconProps}
-              _hover={{
-                transform: "scale(1.15) translateY(-2px)",
-              }}
-              transition="all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)"
-            />
-          ))}
-        </Box>
-      </Flex>
-      <Script src="https://webring.ca/embed.js" strategy="afterInteractive" />
-    </Stack>
+        ))}
+      </HStack>
+    </Flex>
   );
 };
 
